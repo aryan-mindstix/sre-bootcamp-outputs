@@ -1,0 +1,69 @@
+2) Find every file named *.log under /var/log. Use find.
+ 
+Command:-find /var/log -type f -name "*.log"
+
+Output:- 
+/var/log/fsck_apfs_error.log
+/var/log/appfirewall.log
+/var/log/wifi-12-22-2026__14:43:20.360.log
+/var/log/displaypolicy/displaypolicyd.0:2:0.log
+/var/log/displaypolicy/displaypolicyd.log
+/var/log/alf.log
+/var/log/wifi-12-22-2026__14:41:09.480.log
+/var/log/wifi-12-22-2026__14:42:12.598.log
+/var/log/fsck_hfs.log
+/var/log/displaypolicyd.stdout.log
+/var/log/wifi-12-22-2026__14:41:49.084.log
+/var/log/com.apple.xpc.launchd/launchd.log
+/var/log/wifi-12-22-2026__14:41:49.096.log
+/var/log/wifi-12-22-2026__14:41:13.941.log
+/var/log/shutdown_monitor.log
+/var/log/system.log
+/var/log/ovpnagent.log
+/var/log/wifi.log
+/var/log/install.log
+/var/log/fsck_apfs.log
+
+3)Create the following structure in your home directory:-
+
+bootcamp/
+├── week1/
+│   ├── notes.txt       ← contains the text "day 1"
+│   └── scripts/        ← empty directory
+└── README.md           ← contains your name and today's date
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % cd ~
+mindstix@Mindstixs-MacBook-Pro-3 ~ % mkdir -p bootcamp/week1/scripts/
+mindstix@Mindstixs-MacBook-Pro-3 ~ % touch bootcamp/week1/notes.txt
+mindstix@Mindstixs-MacBook-Pro-3 ~ % echo  "day 1" > bootcamp/week1/notes.txt
+mindstix@Mindstixs-MacBook-Pro-3 ~ % touch bootcamp/README.md
+mindstix@Mindstixs-MacBook-Pro-3 ~ % echo "ARYAN JADHAV" > bootcamp/README.md 
+mindstix@Mindstixs-MacBook-Pro-3 ~ % date >> bootcamp/README.md
+mindstix@Mindstixs-MacBook-Pro-3 ~ % cat bootcamp/README.md
+
+OUTPUT:-
+ARYAN JADHAV
+Tue Dec 22 19:40:32 IST 2026
+
+4)Copy notes.txt into scripts/, then rename the copy to day1_backup.txt.
+
+Commands:-
+mindstix@Mindstixs-MacBook-Pro-3 ~ % cp bootcamp/week1/notes.txt bootcamp/week1/scripts/
+mindstix@Mindstixs-MacBook-Pro-3 ~ % mv bootcamp/week1/scripts/notes.txt bootcamp/week1/scripts/day1_backup.txt
+
+
+5)Delete notes.txt from week1/ but NOT the backup.
+ 
+Commands :-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % rm bootcamp/week1/notes.txt
+mindstix@Mindstixs-MacBook-Pro-3 ~ % ls -l bootcamp/week1/
+
+
+
+Verifying work:- 
+mindstix@Mindstixs-MacBook-Pro-3 ~ % find ~/bootcamp -type f
+
+Output:-
+/Users/mindstix/bootcamp/week1/scripts/day1_backup.txt
+/Users/mindstix/bootcamp/README.md
