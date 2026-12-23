@@ -1,0 +1,64 @@
+🔧 Exercise Set 3B — awk
+Using the same sample.log:
+
+1)Print only the timestamps and log levels for every line.
+ 
+Command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 assignment-3a % awk '{print $1, $2, $3}' sample.log
+
+Output:-
+
+2024-01-10 10:01:23 INFO
+2024-01-10 10:01:45 DEBUG
+2024-01-10 10:02:10 ERROR
+2024-01-10 10:02:15 INFO
+2024-01-10 10:02:20 ERROR
+2024-01-10 10:02:25 WARN
+2024-01-10 10:03:00 INFO
+2024-01-10 10:03:05 DEBUG
+2024-01-10 10:05:00 ERROR
+
+2)Print the full message only for ERROR lines.
+
+Command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 assignment-3a % awk '$3 == "ERROR" {print $0}' sample.log
+
+Output:-
+
+2024-01-10 10:02:10 ERROR Database connection failed: timeout
+2024-01-10 10:02:20 ERROR Database connection failed: refused
+2024-01-10 10:05:00 ERROR Disk usage at 94%
+
+3)Count how many times each log level appears. (Hint — look up awk associative arrays.)
+
+command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 assignment-3a % awk '{count[$3]++} END {for (level in count) print level, count[level]}' sample.log
+
+Output:-
+
+INFO 3
+WARN 1
+DEBUG 2
+ERROR 3
+
+4)Print the last column of every line.
+
+Command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 assignment-3a % awk '{print $NF}' sample.log
+
+Output:-
+
+8080
+passed
+timeout
+connection...
+refused
+reached
+DB
+23ms
+94%
+
