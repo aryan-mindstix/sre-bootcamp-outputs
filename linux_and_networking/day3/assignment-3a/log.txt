@@ -1,0 +1,75 @@
+🔧 Exercise Set 3A — grep
+Create a file sample.log with this content:
+
+2024-01-10 10:01:23 INFO  Server started on port 8080
+2024-01-10 10:01:45 DEBUG Health check passed
+2024-01-10 10:02:10 ERROR Database connection failed: timeout
+2024-01-10 10:02:15 INFO  Retrying connection...
+2024-01-10 10:02:20 ERROR Database connection failed: refused
+2024-01-10 10:02:25 WARN  Max retries reached
+2024-01-10 10:03:00 INFO  Failover to secondary DB
+2024-01-10 10:03:05 DEBUG Query executed in 23ms
+2024-01-10 10:05:00 ERROR Disk usage at 94%
+Answer these using only grep commands (one command per question):
+
+1)Show only ERROR lines.
+
+Command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 assignment-3a % grep "ERROR" sample.log
+
+Output:-
+
+2024-01-10 10:02:10 ERROR Database connection failed: timeout
+2024-01-10 10:02:20 ERROR Database connection failed: refused
+2024-01-10 10:05:00 ERROR Disk usage at 94%
+
+2)Count how many ERROR lines there are.
+
+Command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 assignment-3a % grep -c "ERROR" sample.log
+
+Output:-
+
+3
+
+3)Show all lines that are NOT DEBUG.
+
+Command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 assignment-3a % grep -v "DEBUG" sample.log
+
+Output:-
+
+2024-01-10 10:01:23 INFO  Server started on port 8080
+2024-01-10 10:02:10 ERROR Database connection failed: timeout
+2024-01-10 10:02:15 INFO  Retrying connection...
+2024-01-10 10:02:20 ERROR Database connection failed: refused
+2024-01-10 10:02:25 WARN  Max retries reached
+2024-01-10 10:03:00 INFO  Failover to secondary DB
+2024-01-10 10:05:00 ERROR Disk usage at 94%
+
+4)Find all lines mentioning "connection" — case insensitive.
+
+Command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 assignment-3a % grep -i "connection" sample.log
+
+Output:-
+
+2024-01-10 10:02:10 ERROR Database connection failed: timeout
+2024-01-10 10:02:15 INFO  Retrying connection...
+2024-01-10 10:02:20 ERROR Database connection failed: refused
+
+5)Show ERROR lines with their line numbers.
+
+Command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 assignment-3a % grep -n "ERROR" sample.log
+
+Output:_
+
+3:2024-01-10 10:02:10 ERROR Database connection failed: timeout
+5:2024-01-10 10:02:20 ERROR Database connection failed: refused
+9:2024-01-10 10:05:00 ERROR Disk usage at 94%
