@@ -1,0 +1,63 @@
+1)Create a file called secret.txt in your home directory with some text in it.
+ 
+Commands:-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % cd ~
+mindstix@Mindstixs-MacBook-Pro-3 ~ % touch secret.txt
+mindstix@Mindstixs-MacBook-Pro-3 ~ % echo "Hello I am Aryan" > secret.txt
+
+2)Set permissions so that ONLY you can read and write it. No one else can even read it.
+
+Commands:-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % chmod 600 secret.txt
+
+3)Create a shell script hello.sh that prints "Hello from DevOps Bootcamp". Try running it with ./hello.sh. It will fail. Figure out why and fix it without using bash hello.sh.
+
+Commands:-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % nano hello.sh
+mindstix@Mindstixs-MacBook-Pro-3 ~ % ./hello.sh
+
+Output:-
+
+zsh: permission denied: ./hello.sh
+// permission denied bcoz it doesn't have permission to execute.
+
+Solution:-
+mindstix@Mindstixs-MacBook-Pro-3 ~ % chmod +x hello.sh
+mindstix@Mindstixs-MacBook-Pro-3 ~ % ./hello.sh
+Hello from DevOps Bootcamp
+
+
+4)Now intentionally break it: remove your own read permission from hello.sh. Try running it. What error do you get? Why? Restore it.
+
+Commands:-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % chmod u-r hello.sh
+mindstix@Mindstixs-MacBook-Pro-3 ~ % ./hello.sh   
+
+Output:-  
+/bin/bash: ./hello.sh: Permission denied
+
+Reason:- To execute a file you need permission to read it.
+
+Restore command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % chmod u+r hello.sh
+mindstix@Mindstixs-MacBook-Pro-3 ~ % ./hello.sh 
+
+Output:-
+       
+Hello from DevOps Bootcamp
+
+5)Create a directory shared/. Set permissions so anyone can enter the directory and read files, but only you can write to it. What numeric chmod value achieves this?
+
+Commands:- 
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % mkdir shared
+mindstix@Mindstixs-MacBook-Pro-3 ~ % chmod 755 shared 
+
+Numeric chmod value that can achieve this is 755 because :-
+Owner 7 r+w+x
+Group and others 5 r-x 
