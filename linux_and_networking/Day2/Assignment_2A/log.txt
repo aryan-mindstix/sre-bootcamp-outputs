@@ -1,0 +1,118 @@
+Assignment 2A — Process Hunting
+
+1)Find the PID of your shell process. (Hint: echo $$ is a shortcut — but also find it using ps.)
+
+Commands:-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % echo $$
+
+Output:-
+
+4860
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % ps -p $$ -o pid,comm
+
+Output:-
+
+  PID COMM
+ 4860 -zsh
+
+2)Run sleep 300 & (the & sends it to background, try running it without &, what happens?). Now:
+
+Without using & the terminal waits for 300 seconds.I wasn't able to enter another command in same terminal until it finished.
+
+Command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % sleep 300&
+[1] 5138
+
+2.1) Find its PID
+
+Command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % ps aux | grep '[s]leep 300'
+
+Output:-
+
+mindstix          5138   0.0  0.0 34121176    472 s000  SN    5:29PM   0:00.00 sleep 300
+
+2.2)Check what its parent PID is. Who spawned it?
+
+Command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % ps -p 5138 -o pid,ppid,comm
+
+Output:-
+
+  PID  PPID COMM
+ 5138  4860 sleep
+
+To find who spawned it:-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % ps -p 4860 -o pid,comm
+
+Output:-
+
+  PID COMM
+ 4860 -zsh
+
+
+2.3)Kill it with SIGTERM. Verify it's gone.
+
+Command :-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % kill -15 5138
+[1]  + terminated  sleep 300 
+
+To verify its gone:-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % ps -p 5271 
+
+Output:-
+
+PID TTY           TIME CMD
+NO process information is displayed . So it's gone.
+
+
+3)Run sleep 999 & and sleep 888 &. Kill both with a single command. (Research: is there a way to kill by name instead of PID?)
+
+Command:- 
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % sleep 999 & sleep 888 &
+[1] 5318
+[2] 5319
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % ps aux | grep '[s]leep 999'
+
+mindstix          5318   0.0  0.0 34121176    472 s000  SN    5:41PM   0:00.00 sleep 999
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % ps aux | grep '[s]leep 888'
+
+mindstix          5319   0.0  0.0 34121176    480 s000  SN    5:41PM   0:00.00 sleep 888
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % kill -15 "5318" "5319"
+
+Output:-
+[1]  - terminated  sleep 999                                                    
+[2]  + terminated  sleep 888
+
+Yes there is a way to kill both processes without using pid. We can use pkill.
+It terminates all processes with name sleep.
+
+
+4)Open top. While it's running, answer these in your log:
+
+4.1)Which process is using the most CPU right now?
+
+Answer:- top command is using most CPU right now 4.5%.
+
+4.2)What does the load average line at the top mean? (Look it up.)
+
+Answer:- It represents average system workload over three periods:-
+Last 1 min,5 min ,15 min
+
+It reflects processes running or waiting for cpu resources.
+
+4.3)Press M inside top. What changes?
+
+ Answer:- It sorts by memory usage.

@@ -1,0 +1,89 @@
+ Assignment 2B — Background Processes and Logs
+
+1)Write a small shell script logger.sh that runs in an infinite loop, appending the current timestamp to a file output.log every 2 seconds:
+while true; do
+  echo "$(date)" >> output.log
+  sleep 2
+done
+
+Answer:- used nano logger.sh to do it
+
+2)Run it using nohup so it survives terminal close. Note its PID.
+
+Command :-
+ 
+ nohup ./logger.sh &
+ 
+Found pid using:- echo $!
+Directed pid to different file :- echo $! > logger.pid
+
+
+ 
+3)Close your terminal and reopen it. Is the process still running? Verify with ps.
+
+Command:-
+
+ mindstix@Mindstixs-MacBook-Pro-3 Assignment_2B % ps -p 6392 
+
+Output:-
+
+  PID TTY           TIME CMD
+ 6392 ??         0:00.11 /bin/bash ./logger.sh
+
+4)Use tail -f output.log to watch it write in real time.
+
+Command:- 
+
+mindstix@Mindstixs-MacBook-Pro-3 Assignment_2B % tail -f output.log
+Wed Dec 23 19:05:32 IST 2026
+Wed Dec 23 19:05:34 IST 2026
+Wed Dec 23 19:05:36 IST 2026
+Wed Dec 23 19:05:38 IST 2026
+Wed Dec 23 19:05:40 IST 2026
+Wed Dec 23 19:05:42 IST 2026
+Wed Dec 23 19:05:44 IST 2026
+Wed Dec 23 19:05:46 IST 2026
+Wed Dec 23 19:05:48 IST 2026
+Wed Dec 23 19:05:50 IST 2026
+Wed Dec 23 19:05:52 IST 2026
+Wed Dec 23 19:05:54 IST 2026
+Wed Dec 23 19:05:56 IST 2026
+Wed Dec 23 19:05:58 IST 2026
+Wed Dec 23 19:06:00 IST 2026
+Wed Dec 23 19:06:02 IST 2026
+
+5)Check how much disk space your home directory is using with du.
+
+Command:- du -sh
+Got operation not permitted as output
+
+6)Kill the background process. Verify output.log stopped growing.
+
+Command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % kill -9 6392
+mindstix@Mindstixs-MacBook-Pro-3 ~ % ps -p 6392
+  PID TTY           TIME CMD
+
+
+Verifying output log stopped growing :-
+
+mindstix@Mindstixs-MacBook-Pro-3 Assignment_2B % tail -n 5 output.log
+
+Wed Dec 23 19:07:55 IST 2026
+Wed Dec 23 19:07:57 IST 2026
+Wed Dec 23 19:07:59 IST 2026
+Wed Dec 23 19:08:01 IST 2026
+Wed Dec 23 19:08:03 IST 2026
+
+mindstix@Mindstixs-MacBook-Pro-3 Assignment_2B % sleep 5
+
+mindstix@Mindstixs-MacBook-Pro-3 Assignment_2B % tail -n 5 output.log
+
+Wed Dec 23 19:07:55 IST 2026
+Wed Dec 23 19:07:57 IST 2026
+Wed Dec 23 19:07:59 IST 2026
+Wed Dec 23 19:08:01 IST 2026
+Wed Dec 23 19:08:03 IST 2026
+
+Output remained the same ,so output.log stopped growing.
