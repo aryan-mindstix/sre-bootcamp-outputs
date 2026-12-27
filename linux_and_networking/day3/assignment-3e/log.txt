@@ -1,0 +1,57 @@
+ Assignment 3E — Shell Configuration
+
+1)Add a permanent alias ll that runs ls -lrth. Make it survive a terminal restart.
+
+Command:-
+
+2)Add ~/bootcamp/scripts to your PATH permanently. Verify by placing a script there and running it by name without its full path.
+
+Command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % mkdir -p ~/bootcamp/scripts
+mindstix@Mindstixs-MacBook-Pro-3 ~ % nano ~/.zshrc
+
+In zshrc file:-
+
+  export PATH="$HOME/bootcamp/scripts:$PATH"
+
+  Save and exit
+
+Create a test script:- nano ~/bootcamp/scripts/hello.sh
+ Added some text in it 
+
+Verifying:-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % hello.sh
+
+Output:-
+
+Checking if it works
+
+3)Set a permanent environment variable BOOTCAMP_ENV=dev. Verify it's available in a new terminal AND in a child process (run env from inside a script, not just the shell).
+
+Command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % nano ~/.zshrc
+
+Inside zshrc file 
+
+Export BOOTCAMP_ENV=dev
+Save and exit
+
+Open new terminal and execute:-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % echo $BOOTCAMP_ENV
+
+Output:-
+dev
+
+Verifying inside a child. Process:-
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % nano ~/bootcamp/scripts/check_env.sh
+mindstix@Mindstixs-MacBook-Pro-3 ~ % chmod +x ~/bootcamp/scripts/check_env.sh
+mindstix@Mindstixs-MacBook-Pro-3 ~ % check_env.sh
+checking bootcamp_env..
+BOOTCAMP_ENV=dev
+
+4)Exploration question for your log: What's the difference between ~/.bashrc and ~/.bash_profile (or .zshrc and .zprofile)? When does each one run? Why does this matter?

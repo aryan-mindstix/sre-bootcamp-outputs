@@ -1,0 +1,53 @@
+🔧 Assignment 3D — Log Analysis Pipeline
+
+Using sample.log, write single-line pipe commands (not scripts) to:
+
+1)Print all unique log levels that appear in the file.
+
+Command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 assignment-3a % awk '{print $3}' sample.log | sort -u
+
+Output:-
+
+DEBUG
+ERROR
+INFO
+WARN
+
+2)Find the most recent ERROR message (by timestamp).
+
+Command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 assignment-3a % grep 'ERROR' sample.log | sort -k1,2  
+
+Output:-
+  
+2024-01-10 10:02:10 ERROR Database connection failed: timeout
+2024-01-10 10:02:20 ERROR Database connection failed: refused
+2024-01-10 10:05:00 ERROR Disk usage at 94%
+
+3)Count how many log entries exist per minute (hint: column 2 gives you the time — use the first 5 chars).
+
+Command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 assignment-3a % awk '{print substr($2,1,5)}' sample.log | sort | uniq -c
+
+Output:-
+
+   2 10:01
+   4 10:02
+   2 10:03
+   1 10:05
+
+4)Extract all error messages (the text after the log level) and sort them alphabetically.
+
+Command:-
+
+mindstix@Mindstixs-MacBook-Pro-3 assignment-3a % grep 'ERROR' sample.log | awk '$1=$2=$3=" "{print }' | sort
+
+Output:-
+
+      Database connection failed: refused
+      Database connection failed: timeout
+      Disk usage at 94%
