@@ -1,0 +1,61 @@
+ Assignment 5A — Subnetting & Network Design Basics
+
+
+1)Start with a network: 192.168.1.0/24
+
+1.1)How many total IPs are available?
+
+Answer:- 2^8=256
+
+1.2)How many are usable? Why are some not usable?
+ 
+Answer:- 256-2=254 are usable 
+2 are reserved. One for network address and one for broadcast address.
+
+2)Split this network into 4 equal subnets using the tool.
+
+2.1)What is the new subnet mask?
+
+Answer:- new subnet mask is 255.255.255.192. 
+Bcoz first 26 bits are 1 and 6 bits are 0 . 
+11111111.11111111.11111111.11000000
+
+2.2)List all 4 subnets with their ranges.
+
+192.168.1.0-192.168.1.63
+192.168.1.64-192.168.1.127
+192.168.1.128-192.168.1.191
+192.168.1.192-192.168.1.255
+
+2.3)Pick one of the subnets and identify:
+
+192.168.1.0/26
+
+Network address:-192.168.1.0
+Broadcast address:-192.168.1.63
+First usable IP:-192.168.1.1
+Last usable IP:-192.168.1.62
+
+Now assume:
+
+Subnet A → 50 hosts
+Subnet B → 20 hosts
+Subnet C → 10 hosts
+Can /26 work for all? Why or why not?
+
+32-26=6
+2^6=64
+
+62 usable addresses ,yes/26 can support all .
+
+3) Create a subnet that supports at least 30 hosts:
+
+ 30 hosts+2=32
+
+2^x>=32 
+X=5
+ 
+
+What CIDR would you choose?:- /27
+
+How many IPs will be unused? :- 0
