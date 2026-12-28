@@ -1,0 +1,86 @@
+ Assignment 6A — Postman and curl Exploration
+
+Install Postman (the desktop app) AND use the curl command line for all of this (attach screnshots and logs for both).
+
+Use https://httpbin.org — it's a free service that echoes back request details.
+
+1)Make a GET request to https://httpbin.org/get. Read the response. What does it show you?
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % curl https://httpbin.org/get
+{
+  "args": {},
+  "headers": {
+    "Accept": "*/*",
+    "Host": "httpbin.org",
+    "User-Agent": "curl/8.7.1"
+  },
+  "method": "GET",
+  "origin": "2401:4900:1c43:5ed1:7d31:99b4:f974:efd",
+  "url": "https://httpbin.org/get"
+}
+
+
+
+2)Make a POST request to https://httpbin.org/post with a JSON body {"name": "your-name", "bootcamp": "week1"}. Set the correct Content-Type header. Do it with curl AND Postman.
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % curl -X POST https://httpbin.org/post -H  "Content-type: application/json" -d '{"name":"Aryan","bootcamp":"week1"}'
+{
+  "args": {},
+  "headers": {
+    "Accept": "*/*",
+    "Content-Length": "35",
+    "Content-Type": "application/json",
+    "Host": "httpbin.org",
+    "User-Agent": "curl/8.7.1"
+  },
+  "method": "POST",
+  "origin": "2401:4900:1c43:5ed1:7d31:99b4:f974:efd",
+  "url": "https://httpbin.org/post",
+  "data": "{\"name\":\"Aryan\",\"bootcamp\":\"week1\"}",
+  "files": {},
+  "form": {},
+  "json": {
+    "bootcamp": "week1",
+    "name": "Aryan"
+  }
+}
+
+
+3)Make a request to https://httpbin.org/status/404. What happens? Now try /status/500. Try /status/302 — what does curl do by default? What flag makes curl follow the redirect?
+
+Answer:- Curl doesn't redirect by default . -L makes curl follow the redirect.
+
+4)Make a request to https://httpbin.org/headers and add a custom header X-My-Header: hello-devops. Verify it appears in the response.
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % curl -H "X-My-header: hello-devops"  https://httpbin.org/headers 
+{
+  "headers": {
+    "Accept": "*/*",
+    "Host": "httpbin.org",
+    "User-Agent": "curl/8.7.1",
+    "X-My-Header": "hello-devops"
+  }
+}
+
+
+
+5)Make a request to https://httpbin.org/delay/5. This simulates a slow server. What's the response time? How would you set a timeout in curl so it fails fast?
+
+mindstix@Mindstixs-MacBook-Pro-3 ~ % curl https://httpbin.org/delay/5   
+{
+  "args": {},
+  "headers": {
+    "Accept": "*/*",
+    "Host": "httpbin.org",
+    "User-Agent": "curl/8.7.1"
+  },
+  "method": "GET",
+  "origin": "2401:4900:1c43:5ed1:7d31:99b4:f974:efd",
+  "url": "https://httpbin.org/delay/5",
+  "data": "",
+  "files": {},
+  "form": {},
+  "json": null
+}
+
+Will set timeout using --max-time

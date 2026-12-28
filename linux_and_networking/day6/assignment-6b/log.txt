@@ -1,0 +1,36 @@
+ Assignment 6B — /etc/hosts Manipulation
+This assignment combines DNS knowledge with /etc/hosts.
+
+You're going to simulate what it's like to test a new version of a service before DNS is updated.
+
+1)Start the Python HTTP server on port 8080 (from Day 4): python3 -m http.server 8080
+Start a second one on port 9090 in a different directory
+
+Add two entries to /etc/hosts:
+127.0.0.1    app-v1.local
+127.0.0.1    app-v2.local
+
+Use curl to hit app-v1.local:8080 and app-v2.local:9090. Do they work?
+
+Answer:- yes,they work . The OS resolver points towards ip 127.0.0.1 and matches with port 8080 and 9090 respectively.
+
+2)Now: what happens if you add an entry for a real domain like github.com pointing to 127.0.0.1? Try it (in a safe way — open a new terminal and curl it, don't use your browser for important things). What error do you get and why?
+
+mindstix@Mindstixs-MBP-3 sre-bootcamp-outputs % curl -v https://github.com
+* Host github.com:443 was resolved.
+* IPv6: (none)
+* IPv4: 127.0.0.1
+*   Trying 127.0.0.1:443...
+* connect to 127.0.0.1 port 443 from 127.0.0.1 port 49286 failed: Connection refused
+* Failed to connect to github.com port 443 after 23 ms: Couldn't connect to server
+* Closing connection
+curl: (7) Failed to connect to github.com port 443 after 23 ms: Couldn't connect to server
+
+It couldnt connect to the actual git ip address , curl attempted to connect to own computer on default https port 443.
+
+
+3)Remove your fake github.com entry immediately after. Verify DNS is back to normal.
+
+mindstix@Mindstixs-MacBook-Pro-3 bootcamp % curl -I https://github.com
+HTTP/2 200 
+date: Mon, 28 Dec 2026 06:47:03 GMT
